@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beginner Ad Offer Generator</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter Font -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f9;
+        }
+        /* Custom scrollbar for the output area */
+        #output {
+            max-height: 250px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8 min-h-screen flex items-center justify-center">
+
+    <div id="app-container" class="w-full max-w-4xl bg-white shadow-xl rounded-2xl p-6 md:p-10 border border-gray-100">
+
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl font-extrabold text-blue-800">🎯 Simple Ad Offer Creator</h1>
+            <p class="text-gray-600 mt-2">Generate high-impact offers for your business ads in minutes.</p>
+        </header>
+
+        <!-- Main Form Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+            <!-- Input Panel -->
+            <div class="lg:border-r lg:pr-8">
+                <h2 class="text-xl font-semibold mb-4 text-gray-700">1. Define Your Offer</h2>
+
+                <!-- Input Group: Business & Product -->
+                <div class="space-y-4">
+                    <!-- Business Name -->
+                    <div>
+                        <label for="businessName" class="block text-sm font-medium text-gray-700 mb-1">Your Business Name</label>
+                        <input type="text" id="businessName" placeholder="e.g., 'The Cozy Coffee Shop'" oninput="generateOffer()"
+                               class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150">
+                    </div>
+
+                    <!-- Product/Service -->
+                    <div>
+                        <label for="productService" class="block text-sm font-medium text-gray-700 mb-1">Product or Service Offered</label>
+                        <input type="text" id="productService" placeholder="e.g., 'Custom Website Design' or 'Monthly Pet Food Box'" oninput="generateOffer()"
+                               class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150">
+                    </div>
+                </div>
+
+                <h2 class="text-xl font-semibold mt-6 mb-4 text-gray-700">2. Choose Your Offer Type</h2>
+
+                <!-- Input Group: Offer Type -->
+                <div class="space-y-4">
+                    <!-- Offer Type Selector -->
+                    <div>
+                        <label for="offerType" class="block text-sm font-medium text-gray-700 mb-1">Select Offer Strategy</label>
+                        <select id="offerType" onchange="generateOffer()"
+                                class="w-full p-3 border border-gray-300 rounded-lg bg-white focus:ring-blue-500 focus:border-blue-500 appearance-none transition duration-150">
+                            <option value="discount">💰 Savings/Discount</option>
+                            <option value="freebie">🎁 Free Value/Bonus</option>
+                            <option value="urgency">⏱️ Urgency/Scarcity</option>
+                        </select>
+                    </div>
+
+                    <!-- Dynamic Offer Value Input -->
+                    <div id="discountGroup">
+                        <label for="discountValue" class="block text-sm font-medium text-gray-700 mb-1">Discount Amount (%)</label>
+                        <input type="number" id="discountValue" value="20" min="5" max="99" oninput="generateOffer()"
+                               class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150">
+                    </div>
+
+                    <div id="freebieGroup" class="hidden">
+                        <label for="freebieItem" class="block text-sm font-medium text-gray-700 mb-1">Free Item/Service</label>
+                        <input type="text" id="freebieItem" placeholder="e.g., '1-Hour Consultation' or 'Extra Bag of Treats'" oninput="generateOffer()"
+                               class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150">
+                    </div>
+
+                    <div id="urgencyGroup" class="hidden">
+                         <label for="scarcityLimit" class="block text-sm font-medium text-gray-700 mb-1">Scarcity Limit (e.g., number of customers/days)</label>
+                        <input type="text" id="scarcityLimit" value="25" placeholder="e.g., 'first 50 customers' or 'next 48 hours'" oninput="generateOffer()"
+                               class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Output Panel -->
+            <div class="lg:pl-8">
+                <h2 class="text-xl font-semibold mb-4 text-gray-700">3. Your Generated Offer</h2>
+
+                <!-- Output Box -->
+                <div id="output" class="bg-blue-50 p-6 rounded-xl border border-blue-200 shadow-inner">
+                    <p class="text-sm font-medium text-blue-700 mb-3">Copy & Paste into your ad!</p>
+
+                    <!-- Headline -->
+                    <div class="mb-4 p-4 bg-white rounded-lg border-l-4 border-blue-500 shadow-md">
+                        <h3 class="text-lg font-bold text-gray-800 uppercase mb-1">Headline Idea:</h3>
+                        <p id="headlineOutput" class="text-2xl font-extrabold text-indigo-600">
+                            [Generate your offer]
+                        </p>
+                    </div>
+
+                    <!-- Body Copy -->
+                    <div class="p-4 bg-white rounded-lg border-l-4 border-green-500 shadow-md">
+                        <h3 class="text-lg font-bold text-gray-800 uppercase mb-1">Body Copy Template:</h3>
+                        <p id="bodyOutput" class="text-gray-700 leading-relaxed">
+                            [Fill out the form to see your persuasive ad copy here!]
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <button onclick="copyOffer()"
+                        class="mt-6 w-full py-3 bg-indigo-500 text-white font-bold rounded-lg shadow-lg hover:bg-indigo-600 transition duration-200 disabled:opacity-50">
+                    Copy Offer Text
+                </button>
+                <div id="copyMessage" class="text-center mt-3 text-sm font-medium text-green-600 hidden">Copied to clipboard!</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        // Set initial values for dynamic groups
+        const discountGroup = document.getElementById('discountGroup');
+        const freebieGroup = document.getElementById('freebieGroup');
+        const urgencyGroup = document.getElementById('urgencyGroup');
+
+        /**
+         * Hides and shows the correct input fields based on the selected offer type.
+         */
+        function updateOfferInputs() {
+            const offerType = document.getElementById('offerType').value;
+            discountGroup.classList.add('hidden');
+            freebieGroup.classList.add('hidden');
+            urgencyGroup.classList.add('hidden');
+
+            switch (offerType) {
+                case 'discount':
+                    discountGroup.classList.remove('hidden');
+                    break;
+                case 'freebie':
+                    freebieGroup.classList.remove('hidden');
+                    break;
+                case 'urgency':
+                    urgencyGroup.classList.remove('hidden');
+                    break;
+            }
+        }
+
+        /**
+         * Generates the offer headline and body copy based on user inputs.
+         */
+        function generateOffer() {
+            updateOfferInputs();
+
+            const businessName = document.getElementById('businessName').value.trim() || 'Your Business';
+            const productService = document.getElementById('productService').value.trim() || 'Amazing Product';
+            const offerType = document.getElementById('offerType').value;
+            
+            let headline = '';
+            let body = '';
+
+            // --- Default Fallback ---
+            if (!productService || productService === 'Amazing Product') {
+                document.getElementById('headlineOutput').textContent = "Input Product/Service to Generate Offer!";
+                document.getElementById('bodyOutput').innerHTML = "We need to know what you sell to create a compelling offer. Fill out the fields above!";
+                return;
+            }
+
+            // --- Generation Logic based on Offer Type ---
+            if (offerType === 'discount') {
+                const discount = document.getElementById('discountValue').value.trim() || '20';
+                
+                headline = `🔥 Get ${discount}% OFF Your First ${productService}!`;
+                body = `Stop scrolling! ${businessName} is giving you an exclusive ${discount}% discount on our amazing ${productService}. Don't miss this limited-time opportunity to save big. Click now to claim your savings!`;
+
+            } else if (offerType === 'freebie') {
+                const freebie = document.getElementById('freebieItem').value.trim() || 'Free Gift';
+                
+                headline = `🎁 FREE ${freebie} With Any ${productService} Purchase!`;
+                body = `We believe in giving extra value! When you invest in our ${productService}, ${businessName} will immediately include a complimentary ${freebie} (worth $XX). Upgrade your life today and get the bonus on us. Tap to learn more.`;
+
+            } else if (offerType === 'urgency') {
+                const scarcity = document.getElementById('scarcityLimit').value.trim() || '48 hours';
+                
+                headline = `⏰ LAST CHANCE: Only ${scarcity} Left for ${productService}!`;
+                body = `Time is running out! ${businessName} has only ${scarcity} remaining for this special deal on ${productService}. This opportunity won't last long, so secure your spot before it's gone. Click here to lock in your order now!`;
+            }
+
+            document.getElementById('headlineOutput').textContent = headline;
+            document.getElementById('bodyOutput').innerHTML = body.replace(/\n/g, '<br>');
+        }
+
+        /**
+         * Copies the generated offer text (headline + body) to the clipboard.
+         */
+        function copyOffer() {
+            const headline = document.getElementById('headlineOutput').textContent;
+            const body = document.getElementById('bodyOutput').textContent;
+            
+            // Combine text into a standard format for copying
+            const offerText = `HEADLINE: ${headline}\n\nBODY COPY:\n${body}`;
+
+            // Use document.execCommand('copy') for better cross-platform support in iFrames
+            const textarea = document.createElement('textarea');
+            textarea.value = offerText;
+            document.body.appendChild(textarea);
+            textarea.select();
+            
+            try {
+                document.execCommand('copy');
+                const copyMessage = document.getElementById('copyMessage');
+                copyMessage.classList.remove('hidden');
+                setTimeout(() => {
+                    copyMessage.classList.add('hidden');
+                }, 2000);
+            } catch (err) {
+                console.error('Could not copy text: ', err);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Initialize the tool when the script loads
+        window.onload = function() {
+            // Set initial placeholders and run the generator once
+            document.getElementById('businessName').value = 'My Local Shop';
+            document.getElementById('productService').value = 'Premium Lawn Care Service';
+            document.getElementById('freebieItem').value = 'Free Soil Test';
+            document.getElementById('scarcityLimit').value = 'the next 5 clients';
+            generateOffer();
+        };
+
+    </script>
+</body>
+</html>
